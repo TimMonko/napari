@@ -312,3 +312,15 @@ def test_dock_minimum_shrinks_with_content(make_napari_viewer, qtbot):
 
     tall.hide()
     qtbot.waitUntil(lambda: dw.minimumSizeHint().height() == base)
+
+
+def test_no_stretch_in_horizontal_layout(make_napari_viewer):
+    """The stretch would take width from the widgets, e.g. a magicgui slider."""
+    viewer = make_napari_viewer()
+    widget = QWidget()
+    widget.setLayout(QHBoxLayout())
+    widget.layout().addWidget(QPushButton())
+
+    viewer.window.add_dock_widget(widget, area='right')
+
+    assert widget.layout().count() == 1

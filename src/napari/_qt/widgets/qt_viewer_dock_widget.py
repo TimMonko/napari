@@ -9,6 +9,7 @@ from weakref import ReferenceType, ref
 from qtpy.QtCore import QCoreApplication, QEvent, Qt
 from qtpy.QtGui import QFontMetrics
 from qtpy.QtWidgets import (
+    QBoxLayout,
     QDockWidget,
     QFrame,
     QHBoxLayout,
@@ -231,8 +232,11 @@ class QtViewerDockWidget(QDockWidget):
             ):
                 return
 
-        # not all widgets have addStretch...
-        if hasattr(wlayout, 'addStretch'):
+        # in a horizontal layout, the stretch would take width from the widgets
+        if isinstance(wlayout, QBoxLayout) and wlayout.direction() in {
+            QBoxLayout.Direction.TopToBottom,
+            QBoxLayout.Direction.BottomToTop,
+        }:
             wlayout.addStretch(next(counter))
 
     @property
